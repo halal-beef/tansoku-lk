@@ -1,0 +1,34 @@
+config PRINTF_BASE
+	hex "Address of printf()"
+	default 0x0
+	help
+	  Base address of the printf() function, this is
+	  needed to have debug outputs.
+
+config LCD_PRINT_BASE
+    hex "Address of the lcd_print() function"
+    default 0x0
+    help
+      Base address of the lcd_print() function, this is
+      needed to have outputs that are visible to the user.
+
+config GET_LINE_BASE
+    hex "Address of the get_line() function"
+    default 0x0
+    help
+      Base address of the get_line() function, this is
+      needed to be used in tangent with lcd_print().
+
+config RESET_LINE_BASE
+    hex "Address of the reset_line() function"
+    default 0x0
+    help
+      Base address of the reset_line() function, this is
+      needed to be used in tangent with lcd_print().
+
+config DECON_STRING_UPDATE_BASE
+    hex "Address of the decon_string_update() function"
+    default 0x0
+    help
+      Base address of the decon_string_update() function, this is
+      needed to update the display.

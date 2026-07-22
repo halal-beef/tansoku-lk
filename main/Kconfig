@@ -1,0 +1,36 @@
+config EXCEPTION_LOOP_CHECK_BASE
+	hex "Address to the Exception Loop escape check"
+	default 0x0
+	help
+	  This is the first thing that run's in platform_init().
+	  Note: Consumed by tansoku's build system
+
+config SBL_SHELL_CHECK_CALLER_BASE
+	hex "Address to the caller of the SBL Shell check in platform_init()"
+	default 0x0
+	help
+	  This is the caller to the function in platform_init, this will get
+	  NOP'ed in early init to avoid payload rerunning.
+
+config PLATFORM_EARLY_INIT_BASE
+	hex "Address of platform_early_init()"
+	default 0x0
+	help
+	  Base address of the platform_early_init() function, this is needed
+	  as we intercept the call to it and need to run it manually.
+
+config PLATFORM_EARLY_INIT_CALLER_BASE
+	hex "Address of platform_early_init() caller"
+	default 0x0
+	help
+	  Base address of the platform_early_init() function caller, this is
+	  needed as we have to intercept it's call.
+	  Note: Consumed by tansoku's build system
+
+config HANDOFF_BASE
+	hex "Address of the 'scsi_do_ssu' printf"
+	default 0x0
+	help
+	  Base address of the printf call that prints out scsi_do_ssu, this is
+	  a useless function that we can intercept just before handoff to do
+	  last minute patches.

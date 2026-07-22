@@ -1,0 +1,9 @@
+mainmenu "Tansoku Payload Configuration"
+
+source "arch/arm64/Kconfig"
+
+source "main/Kconfig"
+
+source "board/Kconfig"
+
+source "debug/Kconfig"

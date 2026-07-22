@@ -1,0 +1,8 @@
+config INJECTION_BASE
+	hex "Where to inject the payload into"
+	default 0x0
+	help
+	  This is where the payload will get injected into, this must be in
+	  code region, the best area to replace is the unused SBL shell
+	  functions.
+	  Note: Consumed by tansoku's build system.

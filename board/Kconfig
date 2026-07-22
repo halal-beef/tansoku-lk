@@ -1,0 +1,5 @@
+config BOARD_G981B
+    bool "Samsung Galaxy S20 5G (SM-G981B) Board Support"
+    default n
+    help
+      If the board is SM-G981B (x1s) select this option.
