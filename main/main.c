@@ -17,5 +17,6 @@ __attribute__((section(".text.main"))) void main(void) {
     BL(CONFIG_EXCEPTION_LOOP_CHECK_BASE + 4, (uint32_t)(uintptr_t)stage1);
     BL(CONFIG_HANDOFF_BASE, (uint32_t)(uintptr_t)stage2);
 
+    early_patches();
     platform_early_init();
 }
