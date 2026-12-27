@@ -2,17 +2,25 @@
 
 #include <generated/autoconf.h>
 
-// VA_ARGS is dead...
+#define __STRINGIFY(x) #x
+#define STRINGIFY(x) __STRINGIFY(x)
 
 // Debug prints, routed to somewhere that is accessible via last_kmsg/kmsg (and uart???). Not visible to screen.
+__attribute__((naked))
 int printf(const char* fmt, ...) {
-    int ret = ((int (*)(const char*))(CONFIG_PRINTF_BASE))(fmt);
-    return ret;
+    __asm__ volatile(
+        "ldr x16, =" STRINGIFY(CONFIG_PRINTF_BASE) "\n\t"
+        "br x16\n\t"
+    );
 }
 
 // Writes to the screen, at the given coordinates, with the given foreground and background colors.
+__attribute__((naked))
 void lcd_print(uint32_t x, uint32_t y, uint32_t fg, uint32_t bg, const char *fmt, ...) {
-    ((void (*)(uint32_t, uint32_t, uint32_t, uint32_t, const char *))CONFIG_LCD_PRINT_BASE)(x, y, fg, bg, fmt);
+    __asm__ volatile(
+        "ldr x16, =" STRINGIFY(CONFIG_LCD_PRINT_BASE) "\n\t"
+        "br x16\n\t"
+    );
 }
 
 uint32_t get_line(void) {
