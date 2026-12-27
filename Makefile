@@ -5,7 +5,7 @@ AS      = clang --target=$(CROSS)
 LD      = ld.lld
 OBJCOPY = llvm-objcopy
 
-CFLAGS  = -Os -march=armv9-a -ffreestanding -fno-stack-protector -fno-pic -fno-pie -mcmodel=large
+CFLAGS  = -Os -march=armv8-a -ffreestanding -fno-stack-protector -fno-pic -fno-pie -mcmodel=large
 ASFLAGS = --target=$(CROSS) -c
 
 # helpers for Kbuild, taken from Linux
